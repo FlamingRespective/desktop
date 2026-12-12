@@ -31,6 +31,25 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
 
+      - name: Install system dependencies for Linux packaging
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            rpm \
+            dpkg \
+            fakeroot \
+            libfuse2 \
+            fuse \
+            xorriso \
+            zsync \
+            make \
+            gcc \
+            g++
+
+      - name: Install fpm (for pacman/deb/rpm)
+        run: |
+          sudo gem install fpm --no-document
+
       - name: Install dependencies
         run: npm ci
 
@@ -86,6 +105,10 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
+
+      - name: Install create-dmg for DMG creation
+        run: |
+          brew install create-dmg
 
       - name: Install dependencies
         run: npm ci
