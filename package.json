@@ -149,7 +149,7 @@
       "installerIcon": "icon.png",
       "uninstallerIcon": "icon.png",
       "installerHeaderIcon": "icon.png",
-      "include": "nsis/installer.nsh"
+      "include": "build/nsis/installer.nsh"
     },
     "portable": {
       "artifactName": "${productName}-${version}-portable.${ext}"
