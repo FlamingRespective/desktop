@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>net.cpjourney.play</id>
+  <name>Club Penguin Journey</name>
+  <summary>Club Penguin Private Server - Native Desktop App</summary>
+  <description>
+    <p>Club Penguin Journey is a Club Penguin Private Server (CPPS) that brings back the classic Club Penguin experience in your browser. This native Electron app provides a seamless desktop experience for playing on play.cpjourney.net.</p>
+    <p>Features:</p>
+    <ul>
+      <li>Native desktop integration with system menus</li>
+      <li>Fullscreen gameplay support</li>
+      <li>Keyboard shortcuts for game controls</li>
+      <li>Gamepad support for controllers</li>
+      <li>Wake lock to prevent screen sleep during gameplay</li>
+      <li>Connection status indicator</li>
+      <li>Automatic updates via system package manager</li>
+      <li>Secure sandboxed renderer process</li>
+    </ul>
+  </description>
+  <project_license>MIT</project_license>
+  <developer_name>Club Penguin Journey Community</developer_name>
+  <url type="homepage">https://cpjourney.net</url>
+  <url type="bugtracker">https://github.com/cpjourney/website/issues</url>
+  <url type="help">https://discord.gg/cpjourney</url>
+  <url type="donation">https://cpjourney.net/donate</url>
+  <metadata_license>CC0-1.0</metadata_license>
+  <provides>
+    <binary>cpjourney</binary>
+  </provides>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://cpjourney.net/assets/screenshots/gameplay-1.png</image>
+      <caption>Main gameplay view</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://cpjourney.net/assets/screenshots/login.png</image>
+      <caption>Login screen</caption>
+    </screenshot>
+  </screenshots>
+  <releases>
+    <release version="1.0.0" date="2026-12-12">
+      <description>Initial release of Club Penguin Journey native desktop app</description>
+    </release>
+  </releases>
+  <content_rating type="oars-1.1">
+    <content_attribute id="violence-cartoon">none</content_attribute>
+    <content_attribute id="violence-fantasy">none</content_attribute>
+    <content_attribute id="violence-realistic">none</content_attribute>
+    <content_attribute id="violence-bloodshed">none</content_attribute>
+    <content_attribute id="sexual-content">none</content_attribute>
+    <content_attribute id="sexual-violence">none</content_attribute>
+    <content_attribute id="nudity">none</content_attribute>
+    <content_attribute id="profanity">none</content_attribute>
+    <content_attribute id="controlled-substances">none</content_attribute>
+    <content_attribute id="gambling">none</content_attribute>
+    <content_attribute id="discrimination">none</content_attribute>
+    <content_attribute id="fear">none</content_attribute>
+    <content_attribute id="social-interaction">moderate</content_attribute>
+    <content_attribute id="online-interaction">moderate</content_attribute>
+    <content_attribute id="user-generated-content">none</content_attribute>
+    <content_attribute id="in-app-purchases">none</content_attribute>
+  </content_rating>
+</component>

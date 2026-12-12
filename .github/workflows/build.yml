@@ -1,0 +1,186 @@
+name: Build & Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to build (e.g., 1.0.0)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+env:
+  NODE_VERSION: '20'
+
+jobs:
+  build-linux:
+    name: Build Linux (AppImage, tar.gz, deb, rpm, pacman)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Linux
+        run: npm run build:linux
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+
+      - name: Upload Linux artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-build
+          path: dist/*.{AppImage,tar.gz,deb,rpm,pacman}
+          retention-days: 30
+
+  build-windows:
+    name: Build Windows (NSIS, Portable)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Windows
+        run: npm run build:win
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-build
+          path: dist/*.{exe,zip}
+          retention-days: 30
+
+  build-macos:
+    name: Build macOS (DMG, ZIP)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build macOS
+        run: npm run build:mac
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+
+      - name: Upload macOS artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-build
+          path: dist/*.{dmg,zip}
+          retention-days: 30
+
+  release:
+    name: Create GitHub Release
+    needs: [build-linux, build-windows, build-macos]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: List artifacts
+        run: find artifacts -type f -name "*" | sort
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Club Penguin Journey ${{ github.ref_name }}
+          body: |
+            ## Club Penguin Journey ${{ github.ref_name }}
+
+            Native desktop app for [play.cpjourney.net](https://play.cpjourney.net)
+
+            ### Downloads
+
+            **Linux:**
+            - `Club Penguin Journey-${{ github.ref_name }}.AppImage` - Universal AppImage (x64, ARM64)
+            - `Club Penguin Journey-${{ github.ref_name }}.tar.gz` - Generic tarball (x64, ARM64)
+            - `cpjourney-${{ github.ref_name }}.deb` - Debian/Ubuntu package
+            - `cpjourney-${{ github.ref_name }}.rpm` - Fedora/RHEL package
+            - `cpjourney-${{ github.ref_name }}.pacman` - Arch Linux package
+
+            **Windows:**
+            - `Club Penguin Journey-${{ github.ref_name }}-x64.exe` - NSIS Installer (64-bit)
+            - `Club Penguin Journey-${{ github.ref_name }}-ia32.exe` - NSIS Installer (32-bit)
+            - `Club Penguin Journey-${{ github.ref_name }}-portable.exe` - Portable version
+
+            **macOS:**
+            - `Club Penguin Journey-${{ github.ref_name }}-x64.dmg` - Intel Macs
+            - `Club Penguin Journey-${{ github.ref_name }}-arm64.dmg` - Apple Silicon Macs
+
+            ### Installation
+
+            **Linux (AppImage):**
+            ```bash
+            chmod +x Club\ Penguin\ Journey-*.AppImage
+            ./Club\ Penguin\ Journey-*.AppImage
+            ```
+
+            **Linux (Debian/Ubuntu):**
+            ```bash
+            sudo dpkg -i cpjourney-*.deb
+            sudo apt-get install -f
+            ```
+
+            **Linux (Arch):**
+            ```bash
+            sudo pacman -U cpjourney-*.pacman
+            ```
+
+            **Windows:**
+            Run the `.exe` installer or use the portable version.
+
+            **macOS:**
+            Open the `.dmg` and drag to Applications.
+
+            ### Features
+            - ✅ Native desktop experience
+            - ✅ Fullscreen gaming (F11)
+            - ✅ Gamepad support
+            - ✅ Wake lock (prevents screen sleep)
+            - ✅ Auto-focus on game load
+            - ✅ Keyboard shortcuts
+            - ✅ Secure sandboxed renderer
+
+          draft: false
+          prerelease: false
+          files: |
+            artifacts/**/*
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,206 @@
+{
+  "name": "cpjourney",
+  "version": "1.0.0",
+  "description": "Club Penguin Journey - Native Electron App for play.cpjourney.net",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder",
+    "build:linux": "electron-builder --linux",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:dir": "electron-builder --dir",
+    "lint": "eslint .",
+    "test": "echo \"No tests specified\" && exit 0",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "author": "Club Penguin Journey Community",
+  "license": "MIT",
+  "homepage": "https://cpjourney.net",
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3",
+    "eslint": "^8.57.0"
+  },
+  "build": {
+    "appId": "net.cpjourney.play",
+    "productName": "Club Penguin Journey",
+    "copyright": "Copyright © 2026 Club Penguin Journey Community",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "icon.png",
+      "!**/node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme,tests,test,.idea,.github,.git,*.d.ts,*.map}"
+    ],
+    "extraResources": [
+      {
+        "from": "build/",
+        "to": "resources",
+        "filter": ["**/*"]
+      }
+    ],
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": ["x64", "arm64"]
+        },
+        {
+          "target": "tar.gz",
+          "arch": ["x64", "arm64"]
+        },
+        {
+          "target": "pacman",
+          "arch": ["x64"]
+        },
+        {
+          "target": "deb",
+          "arch": ["x64", "arm64"]
+        },
+        {
+          "target": "rpm",
+          "arch": ["x64", "arm64"]
+        }
+      ],
+      "category": "Game",
+      "maintainer": "Club Penguin Journey Community <community@cpjourney.net>",
+      "description": "Club Penguin Journey - A Club Penguin Private Server Web Game",
+      "icon": "icon.png",
+      "desktop": {
+        "Name": "Club Penguin Journey",
+        "Comment": "Play Club Penguin Journey in a native desktop app",
+        "Categories": "Game;Network;",
+        "Keywords": "club penguin;cpjourney;game;mmorpg;",
+        "StartupNotify": true,
+        "StartupWMClass": "cpjourney"
+      }
+    },
+    "pacman": {
+      "packageName": "cpjourney",
+      "depends": [
+        "gtk3",
+        "libnotify",
+        "nss",
+        "libxss",
+        "libxtst",
+        "xdg-utils",
+        "at-spi2-core",
+        "libsecret",
+        "libappindicator-gtk3"
+      ],
+      "afterInstall": "install.sh",
+      "afterRemove": "remove.sh"
+    },
+    "deb": {
+      "packageName": "cpjourney",
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libsecret-1-0",
+        "libappindicator3-1"
+      ],
+      "priority": "optional"
+    },
+    "rpm": {
+      "packageName": "cpjourney",
+      "depends": [
+        "gtk3",
+        "libnotify",
+        "nss",
+        "libXScrnSaver",
+        "libXtst",
+        "xdg-utils",
+        "at-spi2-core",
+        "libsecret",
+        "libappindicator-gtk3"
+      ],
+      "category": "Applications/Games"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64", "ia32"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "icon.png",
+      "artifactName": "${productName}-${version}-${arch}.${ext}",
+      "certificateFile": "",
+      "certificatePassword": "",
+      "verifyUpdateCodeSignature": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Club Penguin Journey",
+      "uninstallDisplayName": "Club Penguin Journey",
+      "license": "LICENSE",
+      "installerIcon": "icon.png",
+      "uninstallerIcon": "icon.png",
+      "installerHeaderIcon": "icon.png",
+      "include": "build/nsis/installer.nsh"
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-portable.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["x64", "arm64"]
+        },
+        {
+          "target": "zip",
+          "arch": ["x64", "arm64"]
+        }
+      ],
+      "icon": "icon.png",
+      "category": "public.app-category.games",
+      "identity": null,
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "dmg": {
+      "title": "Club Penguin Journey",
+      "icon": "icon.png",
+      "background": "build/dmg-background.png",
+      "window": {
+        "width": 540,
+        "height": 380
+      },
+      "contents": [
+        {
+          "x": 130,
+          "y": 220,
+          "type": "file"
+        },
+        {
+          "x": 410,
+          "y": 220,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    }
+  }
+}

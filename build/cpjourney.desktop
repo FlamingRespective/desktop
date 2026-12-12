@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=Club Penguin Journey
+GenericName=Club Penguin Private Server
+Comment=Play Club Penguin Journey in a native desktop app
+Exec=cpjourney %U
+Icon=cpjourney
+Terminal=false
+Categories=Game;Network;
+Keywords=club penguin;cpjourney;game;mmorpg;virtual world;
+StartupNotify=true
+StartupWMClass=cpjourney
+MimeType=x-scheme-handler/cpjourney;
+Actions=NewWindow;
+
+[Desktop Action NewWindow]
+Name=New Window
+Exec=cpjourney --new-window
