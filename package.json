@@ -153,7 +153,7 @@
           ]
         }
       ],
-      "icon": "icon.png",
+      "icon": "icon.ico",
       "artifactName": "${productName}-${version}-${arch}.${ext}",
       "verifyUpdateCodeSignature": false
     },
