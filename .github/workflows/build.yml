@@ -62,7 +62,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: linux-build
-          path: dist/*.{AppImage,tar.gz,deb,rpm,pacman}
+          path: dist/*.{AppImage,tar.gz,deb,pacman}
           retention-days: 30
 
   build-windows:
@@ -155,7 +155,6 @@ jobs:
             - `Club Penguin Journey-${{ github.ref_name }}.AppImage` - Universal AppImage (x64, ARM64)
             - `Club Penguin Journey-${{ github.ref_name }}.tar.gz` - Generic tarball (x64, ARM64)
             - `cpjourney-${{ github.ref_name }}.deb` - Debian/Ubuntu package
-            - `cpjourney-${{ github.ref_name }}.rpm` - Fedora/RHEL package
             - `cpjourney-${{ github.ref_name }}.pacman` - Arch Linux package
 
             **Windows:**
