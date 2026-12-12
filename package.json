@@ -148,8 +148,7 @@
       "license": "LICENSE",
       "installerIcon": "icon.png",
       "uninstallerIcon": "icon.png",
-      "installerHeaderIcon": "icon.png",
-      "include": "build/nsis/installer.nsh"
+      "installerHeaderIcon": "icon.png"
     },
     "portable": {
       "artifactName": "${productName}-${version}-portable.${ext}"
